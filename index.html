@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Acrosport EPS</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#534AB7">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <style>
+    :root{--bg:#f6f7f9;--card:#fff;--tx:#14181f;--mu:#5b6573;--ac:#1f6feb;--bd:#dfe3e8;--ok:#1a7f37}
+    @media(prefers-color-scheme:dark){:root{--bg:#10141a;--card:#1a2029;--tx:#eef1f5;--mu:#9aa5b4;--ac:#5aa0ff;--bd:#2c3542;--ok:#4cc26a}}
+    *{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--tx);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+    header{padding:14px 16px 6px;display:flex;justify-content:space-between;align-items:center;gap:10px}h1{margin:0;font-size:1.4rem}header p{margin:2px 0 0;color:var(--mu);font-size:.9rem}
+    nav{display:flex;gap:6px;padding:8px 16px;position:sticky;top:0;background:var(--bg);z-index:2}nav button{flex:1;padding:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:inherit}nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+    main{padding:8px 16px 40px;max-width:720px;margin:auto}section{display:none}section.on{display:block}.row{display:flex;gap:8px;margin-bottom:10px}
+    select,input{flex:1;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;min-width:0}.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:10px}.card h3{margin:0 0 4px;font-size:1.05rem}
+    .tag{display:inline-block;font-size:.78rem;padding:2px 8px;border-radius:99px;border:1px solid var(--bd);color:var(--mu);margin-right:4px}.s{color:var(--mu);font-size:.9rem;margin:6px 0}.btn{padding:8px 12px;border-radius:9px;border:1px solid var(--ac);background:transparent;color:var(--ac);font:inherit}.btn.f{background:var(--ac);color:#fff}.acts{display:flex;gap:6px;align-items:center;margin-top:6px}.acts .btn{padding:6px 10px}.ed{display:flex;gap:6px;margin:2px 0 6px}
+    ul.l{padding-left:20px}ul.l li{margin:6px 0}.tot{font-weight:600;margin:10px 0}.em{color:var(--mu);text-align:center;padding:20px}
+  </style>
+</head>
+<body>
+  <header><div><h1>🤸 Acrosport EPS</h1><p>Figures, enchaînement et sécurité</p></div><button id="tm" class="btn">🎓 Enseignant</button></header>
+  <nav><button data-t="fig" class="on">Figures</button><button data-t="seq">Enchaînement</button><button data-t="sec">Sécurité</button></nav>
+  <main>
+    <section id="fig" class="on">
+      <div class="row"><select id="fg"><option value="0">Tous groupes</option><option value="2">Duo</option><option value="3">Trio</option><option value="4">Quatuor</option></select><select id="fl"><option value="0">Tous niveaux</option><option value="1">Niveau 1</option><option value="2">Niveau 2</option><option value="3">Niveau 3</option></select></div>
+      <div id="tbar"></div><div id="fl-list"></div>
+    </section>
+    <section id="seq"><div class="row"><input id="nm" placeholder="Nom de l'enchaînement" maxlength="40"></div><div id="sq"></div><div class="tot" id="tot"></div><button class="btn" id="clr">Tout effacer</button></section>
+    <section id="sec"><div class="card"><h3>Règles de sécurité</h3><ul class="l">
+      <li>Échauffement général puis articulaire (poignets, chevilles, épaules, cervicales).</li>
+      <li>Tapis adaptés, sol dégagé, pas de bijoux, cheveux attachés.</li>
+      <li>Le porteur est stable : appuis sur les <b>hanches et les épaules</b>, jamais sur la colonne lombaire ni les cervicales.</li>
+      <li>Monter et descendre en contrôle, jamais en sautant sans aide.</li>
+      <li>Toujours un <b>pareur</b> (aide) attentif pour les figures hautes.</li>
+      <li>Annoncer le départ et la fin de chaque figure à voix haute.</li>
+      <li>Arrêter la figure au moindre signal de douleur ou de déséquilibre.</li>
+    </ul></div><div class="card"><h3>Rôles</h3><p class="s"><b>Porteur</b> : base solide. <b>Voltigeur</b> : léger, gainé, monte sur le porteur. <b>Pareur</b> : surveille et protège sans gêner.</p></div></section>
+  </main>
+  <script>
+    const F=[
+      {n:"Assis dos à dos",g:2,l:1,d:"Assis dos contre dos, jambes tendues, poussée mutuelle pour se lever ensemble.",s:"Pousser en même temps, dos gainé."},
+      {n:"Chaise",g:2,l:1,d:"Le porteur à genoux ou assis, le voltigeur s'assoit sur ses cuisses, dos droit.",s:"Appui sur les cuisses, pas sur le bas du dos."},
+      {n:"Avion",g:2,l:2,d:"Porteur allongé sur le dos, voltigeur en appui sur les hanches avec les bras écartés.",s:"Un pareur tient les mains du voltigeur à la montée."},
+      {n:"Table",g:2,l:2,d:"Porteur à quatre pattes, voltigeur gainé en appui sur les épaules et le bassin.",s:"Dos du porteur plat, jamais d'appui sur les lombaires."},
+      {n:"Banc et étoile",g:3,l:2,d:"Deux porteurs à quatre pattes côte à côte, voltigeur allongé sur les épaules et bassins.",s:"Les porteurs restent serrés et alignés."},
+      {n:"Pyramide en escalier",g:3,l:2,d:"Trois élèves à hauteurs croissantes (debout, assis, à genoux) reliés par les bras.",s:"Vérifier les appuis avant de lever les bras."},
+      {n:"Pont et voltigeur",g:3,l:3,d:"Deux porteurs face à face en appui mains-épaules, le voltigeur monte au centre.",s:"Deux pareurs obligatoires."},
+      {n:"Pyramide 2-1",g:3,l:3,d:"Deux porteurs à quatre pattes, un voltigeur debout sur leurs épaules et bassins.",s:"Pas de montée sans pareur à chaque côté."},
+      {n:"Pyramide 2-2",g:4,l:3,d:"Deux porteurs à quatre pattes, deux voltigeurs en appui sur leurs épaules et bassins.",s:"Répartir le poids, montée l'un après l'autre."},
+      {n:"Colonne",g:4,l:3,d:"Un porteur à quatre pattes, deux voltigeurs superposés avec appuis latéraux.",s:"Réservé aux groupes experts, avec un enseignant."}
+    ];
+    const $=s=>document.querySelector(s);
+    const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    let names={},teacher=false,ed=null;
+    try{names=JSON.parse(localStorage.getItem("names")||"{}");teacher=localStorage.getItem("teacher")==="1"}catch(e){}
+    const saveN=()=>{try{localStorage.setItem("names",JSON.stringify(names))}catch(e){}};
+    const nm=i=>names[i]||F[i].n;
+    let seq=[];try{seq=JSON.parse(localStorage.getItem("seq")||"[]");$("#nm").value=localStorage.getItem("nm")||""}catch(e){}
+    const save=()=>{try{localStorage.setItem("seq",JSON.stringify(seq));localStorage.setItem("nm",$("#nm").value)}catch(e){}};
+    function ren(i){ed=i;rf();const x=$("#ei");if(x){x.addEventListener("keydown",e=>{if(e.key==="Enter")okr(i);if(e.key==="Escape"){ed=null;rf()}});x.focus();x.select()}}
+    function okr(i){const v=$("#ei").value.trim();if(v&&v!==F[i].n)names[i]=v;else delete names[i];saveN();ed=null;rf();rs()}
+    function tb(){ $("#tm").className=teacher?"btn f":"btn";$("#tm").textContent=teacher?"🎓 Enseignant : ON":"🎓 Enseignant";$("#tbar").innerHTML=teacher?' <div class="card"><p class="s">Mode enseignant actif : utilisez « Renommer » sur chaque figure.</p><button class="btn" id="rn">Rétablir les noms d\'origine</button></div>':"";const b=$("#rn");if(b)b.onclick=()=>{if(b.dataset.c){names={};saveN();rf();rs()}else{b.dataset.c=1;b.textContent="Confirmer la réinitialisation"}}}
+    $("#tm").onclick=()=>{teacher=!teacher;ed=null;try{localStorage.setItem("teacher",teacher?"1":"0")}catch(e){}tb();rf();rs()};
+    const gl=g=>g==2?"Duo":g==3?"Trio":"Quatuor";
+    function rf(){const g=+$("#fg").value,l=+$("#fl").value;$("#fl-list").innerHTML=F.map((f,i)=>({f,i})).filter(o=>(!g||o.f.g==g)&&(!l||o.f.l==l)).map(o=>`<div class="card">${ed===o.i?`<div class="ed"><input id="ei" value="${esc(nm(o.i))}" maxlength="40"><button class="btn f" onclick="okr(${o.i})">OK</button><button class="btn" onclick="ed=null;rf()">Annuler</button></div>`:`<h3>${esc(nm(o.i))}</h3>`}<span class="tag">${gl(o.f.g)}</span><span class="tag">Niveau ${o.f.l}</span>${teacher&&names[o.i]?`<p class="s">Nom d'origine : ${esc(o.f.n)}</p>`:""}<p class="s">${o.f.d}</p><p class="s">⚠️ ${o.f.s}</p><div class="acts"><button class="btn f" onclick="add(${o.i})">+ Ajouter</button>${teacher?`<button class="btn" onclick="ren(${o.i})">✏️ Renommer</button>`:""}</div></div>`).join("")||'<div class="em">Aucune figure</div>'}
+    function rs(){$("#sq").innerHTML=seq.map((i,k)=>`<div class="card"><h3>${k+1}. ${esc(nm(i))}</h3><span class="tag">${gl(F[i].g)}</span><span class="tag">Niveau ${F[i].l}</span><div class="acts"><button class="btn" onclick="mv(${k},-1)">↑</button><button class="btn" onclick="mv(${k},1)">↓</button><button class="btn" onclick="rm(${k})">Retirer</button></div></div>`).join("")||'<div class="em">Ajoutez des figures depuis l\'onglet Figures.</div>';$("#tot").textContent=seq.length?`${seq.length} figure(s) · difficulté totale : ${seq.reduce((a,i)=>a+F[i].l,0)}`:""}
+    function add(i){seq.push(i);save();rs();navigator.vibrate&&navigator.vibrate(20)}
+    function rm(k){seq.splice(k,1);save();rs()}
+    function mv(k,d){const j=k+d;if(j<0||j>=seq.length)return;[seq[k],seq[j]]=[seq[j],seq[k]];save();rs()}
+    $("#clr").onclick=()=>{if($("#clr").dataset.c){seq=[];save();rs();$("#clr").textContent="Tout effacer";delete $("#clr").dataset.c}else{$("#clr").dataset.c=1;$("#clr").textContent="Confirmer l'effacement"}};
+    $("#nm").oninput=save;$("#fg").onchange=$("#fl").onchange=rf;
+    document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");$("#"+b.dataset.t).classList.add("on")});
+    tb();rf();rs();
+    if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+  </script>
+</body>
+</html>
